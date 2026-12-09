@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" role="img" aria-label="My Design">
+  <path d="M32 58 C10 42 2 32 2 20 C2 10 10 3 19 3 C25 3 29 6 32 10 C35 6 39 3 45 3 C54 3 62 10 62 20 C62 32 54 42 32 58 Z" fill="#E6007E"/>
+  <text x="32" y="36" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-style="italic" font-weight="700" font-size="22" fill="#fff">my</text>
+  <text x="70" y="45" font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="38" letter-spacing="1" fill="#E6007E">DESIGN</text>
+</svg>

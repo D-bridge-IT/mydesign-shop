@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Design – Abendmode & Trends | Essen · Gelsenkirchen · Krefeld</title>
+<meta name="description" content="My Design: Abendkleider, Pailletten, Bandage- und Cocktailkleider ab 25 €. Online bestellen oder in Essen, Gelsenkirchen und Krefeld abholen.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="draft">Entwurf · Konzept-Shop von <a href="https://d-bridge.eu" target="_blank" rel="noopener">D-Bridge e.V.</a> für My Design – keine echten Bestellungen</div>
+<div class="topbar" id="topbar"></div>
+<header class="hdr">
+  <div class="hdr-in">
+    <button class="icon-btn burger" id="burger" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="#/" class="logo" aria-label="My Design Startseite"><img src="logo.svg" alt="My Design"></a>
+    <nav class="mainnav" id="mainnav"></nav>
+    <div class="hdr-act">
+      <button class="icon-btn" id="searchBtn" aria-label="Suche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <a class="icon-btn" href="#/merkliste" aria-label="Merkliste"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="dot" id="wlCount"></span></a>
+      <button class="icon-btn" id="cartBtn" aria-label="Warenkorb"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="dot" id="cartCount"></span></button>
+      <div class="lang" id="lang"><button data-l="de">DE</button><button data-l="en">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="ftr" id="footer"></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Warenkorb"></aside>
+<aside class="mnav" id="mnav"></aside>
+<div class="search" id="search">
+  <div class="search-in">
+    <input id="searchInput" type="search" autocomplete="off">
+    <button class="icon-btn" id="searchClose" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="search-res" id="searchRes"></div>
+</div>
+<div class="modal" id="modal"></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
