@@ -15,23 +15,23 @@ const store = {
   set(k, v) { try { localStorage.setItem('md_' + k, JSON.stringify(v)); } catch {} }
 };
 let lang = store.get('lang', 'de');
-let cart = store.get('cart', []);           // [{id,size,color,qty}]
-let wish = store.get('wish', []);
+let cart = store.get('cart', []).filter(l => D.products.some(p => p.id === l.id && p.price != null));           // [{id,size,color,qty}]
+let wish = store.get('wish', []).filter(id => D.products.some(p => p.id === id));
 let code = store.get('code', '');
 
 /* ---------- i18n ---------- */
 const T = {
   de: {
-    top: ['Kostenloser Versand ab 69 €', 'TikTok-Follower: −20 % mit Code TIKTOK20', 'Click & Collect in Essen · Gelsenkirchen · Krefeld', 'Abendkleider ab 25 €', 'Rückgabe kostenlos in jeder Filiale'],
-    nav: { new: 'Neu', abend: 'Abendkleider', cocktail: 'Cocktail & Mini', pailletten: 'Pailletten', bandage: 'Bandage', modest: 'Modest', sale: 'Sale %', stores: 'Filialen' },
-    heroK: 'Neue Kollektion · Winter 2026', heroH: 'Abendmode, die <em>auffällt.</em>', heroP: 'Abendkleider, Pailletten und Bandage-Looks aus unseren Filialen im Ruhrgebiet und am Niederrhein – jetzt auch online. Ab 25 €.',
+    top: ['Kostenloser Versand ab 69 €', 'TikTok-Follower: −20 % mit Code TIKTOK20', 'Click & Collect in Essen · Gelsenkirchen · Krefeld', 'Abendkleider ab 48 €', 'Rückgabe kostenlos in jeder Filiale'],
+    nav: { new: 'Neu', abend: 'Abendkleider', cocktail: 'Cocktail & Midi', pailletten: 'Pailletten', tops: 'Tops', sale: 'Sale %', stores: 'Filialen' },
+    heroK: 'Neue Kollektion · Winter 2026', heroH: 'Abendmode, die <em>auffällt.</em>', heroP: 'Abendkleider, Pailletten und Bandage-Looks aus unseren Filialen im Ruhrgebiet und am Niederrhein – jetzt auch online. Ab 48 €.',
     shopNow: 'Jetzt shoppen', findStore: 'Filiale finden', st1: 'Modelle', st2: 'Filialen', st3: 'TikTok-Follower',
     usp: [['Versand ab 69 € gratis', 'sonst 4,95 € · DHL 2–4 Tage'], ['Click & Collect', 'kostenlos in 3 Filialen'], ['14 Tage Rückgabe', 'auch direkt in der Filiale'], ['Sicher bezahlen', 'PayPal · Klarna · Karte']],
     cats: 'Kategorien', catsP: 'Vom Henna-Abend bis zur Silvesterparty', all: 'Alle ansehen',
     best: 'Bestseller', bestP: 'Die Kleider, nach denen auf TikTok am meisten gefragt wird',
     saleH: 'Reduziert', saleP: 'Solange der Vorrat reicht – vieles nur noch 25 €',
     promoK: 'Nur für unsere Follower', promoH: '20 % extra <em>auf alles.</em>', promoP: 'Danke für 6.000+ Follower! Code im Warenkorb eingeben – gilt auch auf reduzierte Ware.', copy: 'Kopieren', copied: 'Code kopiert',
-    occ: 'Wofür suchst du?', occs: [['Hochzeit & Verlobung', 'abend'], ['Abiball', 'abend'], ['Henna-Abend', 'pailletten'], ['Party & Club', 'cocktail'], ['Figurbetont', 'bandage'], ['Modest Fashion', 'modest']],
+    occ: 'Wofür suchst du?', occs: [['Hochzeit & Verlobung', 'abend'], ['Abiball', 'abend'], ['Henna-Abend', 'pailletten'], ['Party & Club', 'cocktail'], ['Figurbetont', 'cocktail'], ['Glitzer-Tops', 'tops']],
     storesH: 'Unsere Filialen', storesP: 'Anprobieren, abholen, zurückgeben – in drei Städten', route: 'Route planen', reserve: 'Kleid reservieren',
     ttH: 'Live aus dem Laden', ttP: 'Neue Teile zeigen wir zuerst auf TikTok', follow: 'Folgen auf TikTok',
     newsH: 'Neuheiten zuerst sehen', newsP: '10 % Willkommensrabatt für deinen ersten Einkauf.', newsBtn: 'Anmelden', newsOk: 'Danke! Dein Code: WELCOME10 (Demo)', email: 'Deine E-Mail-Adresse',
@@ -57,16 +57,16 @@ const T = {
     req: 'Bitte ausfüllen'
   },
   en: {
-    top: ['Free shipping from €69', 'TikTok followers: −20% with code TIKTOK20', 'Click & collect in Essen · Gelsenkirchen · Krefeld', 'Evening dresses from €25', 'Free returns in every store'],
-    nav: { new: 'New', abend: 'Evening', cocktail: 'Cocktail & mini', pailletten: 'Sequins', bandage: 'Bandage', modest: 'Modest', sale: 'Sale %', stores: 'Stores' },
-    heroK: 'New collection · Winter 2026', heroH: 'Evening wear that <em>turns heads.</em>', heroP: 'Evening gowns, sequins and bodycon looks from our stores in the Ruhr area and Lower Rhine – now online too. From €25.',
+    top: ['Free shipping from €69', 'TikTok followers: −20% with code TIKTOK20', 'Click & collect in Essen · Gelsenkirchen · Krefeld', 'Evening dresses from €48', 'Free returns in every store'],
+    nav: { new: 'New', abend: 'Evening', cocktail: 'Cocktail & midi', pailletten: 'Sequins', tops: 'Tops', sale: 'Sale %', stores: 'Stores' },
+    heroK: 'New collection · Winter 2026', heroH: 'Evening wear that <em>turns heads.</em>', heroP: 'Evening gowns, sequins and bodycon looks from our stores in the Ruhr area and Lower Rhine – now online too. From €48.',
     shopNow: 'Shop now', findStore: 'Find a store', st1: 'Styles', st2: 'Stores', st3: 'TikTok followers',
     usp: [['Free shipping from €69', 'otherwise €4.95 · DHL 2–4 days'], ['Click & collect', 'free in 3 stores'], ['14-day returns', 'also in store'], ['Secure payment', 'PayPal · Klarna · card']],
     cats: 'Categories', catsP: 'From henna night to New Year’s party', all: 'View all',
     best: 'Best sellers', bestP: 'The dresses people ask about most on TikTok',
     saleH: 'On sale', saleP: 'While stocks last – lots for just €25',
     promoK: 'Followers only', promoH: '20% extra <em>on everything.</em>', promoP: 'Thanks for 6,000+ followers! Enter the code in your cart – valid on sale items too.', copy: 'Copy', copied: 'Code copied',
-    occ: 'What’s the occasion?', occs: [['Wedding & engagement', 'abend'], ['Prom', 'abend'], ['Henna night', 'pailletten'], ['Party & club', 'cocktail'], ['Bodycon', 'bandage'], ['Modest fashion', 'modest']],
+    occ: 'What’s the occasion?', occs: [['Wedding & engagement', 'abend'], ['Prom', 'abend'], ['Henna night', 'pailletten'], ['Party & club', 'cocktail'], ['Bodycon', 'cocktail'], ['Sparkle tops', 'tops']],
     storesH: 'Our stores', storesP: 'Try on, pick up, return – in three cities', route: 'Get directions', reserve: 'Reserve a dress',
     ttH: 'Live from the store', ttP: 'We show new pieces on TikTok first', follow: 'Follow on TikTok',
     newsH: 'See new arrivals first', newsP: '10% welcome discount on your first order.', newsBtn: 'Sign up', newsOk: 'Thanks! Your code: WELCOME10 (demo)', email: 'Your email address',
@@ -98,6 +98,11 @@ const P = id => D.products.find(p => p.id === id);
 const pn = p => p[lang].n;
 const catName = id => (D.cats.find(c => c.id === id) || {})[lang] || id;
 const offPct = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+const ask = p => p.price == null;
+const priceTxt = p => ask(p) ? (lang === 'de' ? 'Preis auf Anfrage' : 'Price on request') : eur(p.price);
+const vImg = (p, i = 0) => (p.imgs || [p.img])[i] || p.img;
+const cName = (p, i = 0) => (p[lang].c || [])[i] || '';
+const artTxt = p => p.art ? `Art.-Nr. ${p.art}` : '';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- icons ---------- */
@@ -117,20 +122,21 @@ function card(p) {
   const on = wish.includes(p.id);
   return `<article class="card" data-anim>
     <a href="#/p/${p.id}" class="ph">
-      <img src="img/${p.img}.jpg" alt="${esc(pn(p))}" loading="lazy">
+      <img src="img/${vImg(p)}.jpg" alt="${esc(pn(p))}" loading="lazy" data-cimg="${p.id}">
       ${p.badge ? `<span class="badge ${p.badge}">${t().badge[p.badge]}${p.badge === 'sale' && p.old ? ' −' + offPct(p) + '%' : ''}</span>` : ''}
     </a>
     <button class="wl ${on ? 'on' : ''}" data-wish="${p.id}" aria-label="Merken">${I.heart}</button>
     <button class="btn white quick" data-quick="${p.id}">${t().quick}</button>
     <a href="#/p/${p.id}"><h3>${esc(pn(p))}</h3></a>
-    <div class="price"><span class="now ${p.old ? 'red' : ''}">${p.cat === 'modest' ? (lang === 'de' ? 'ab ' : 'from ') : ''}${eur(p.price)}</span>${p.old ? `<s>${eur(p.old)}</s>` : ''}</div>
-    <div class="swatches">${p.colors.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+    <div style="font-size:12px;color:var(--mute);letter-spacing:.04em">${artTxt(p)}</div>
+    <div class="price"><span class="now ${p.old ? 'red' : ''}">${priceTxt(p)}</span>${p.old ? `<s>${eur(p.old)}</s>` : ''}</div>
+    <div class="swatches">${p.colors.map((c, i) => `<i style="background:${c};cursor:pointer" title="${esc(cName(p, i))}" data-sw="${p.id}" data-i="${i}"></i>`).join('')}${p.colors.length > 1 ? `<span style="font-size:12px;color:var(--mute);margin-left:6px">${p.colors.length} ${lang === 'de' ? 'Farben' : 'colours'}</span>` : ''}</div>
   </article>`;
 }
 
 /* ---------- views ---------- */
 function vHome() {
-  const best = ['lime-glow', 'sky', 'silver-star', 'velvet-night', 'emerald', 'ruby-rings', 'pink-tutu', 'cobalt'].map(P);
+  const best = D.products.filter(p => !ask(p)).slice(0, 8);
   const sale = D.products.filter(p => p.badge === 'sale').slice(0, 8);
   const tt = [['016', '7699263320599121185', 'Bestseller'], ['028', '7696710701389237536', 'New'], ['064', '7668002404197092640', 'Glitzer'], ['092', '7578665914166447383', '−50 %'], ['036', '7687613301378845984', '30 €'], ['125', '7450651972920773910', '3 Filialen']];
   return `
@@ -143,9 +149,9 @@ function vHome() {
       <div class="hero-stats" data-anim><div><b>${D.products.length}+</b><span>${t().st1}</span></div><div><b>3</b><span>${t().st2}</span></div><div><b>6.000+</b><span>${t().st3}</span></div></div>
     </div>
     <div class="hero-img">
-      <a href="#/p/sky" class="tall tag" data-t="Meerjungfrau „Sky“ · 89 €"><img src="img/p028.jpg" alt="Kleid Sky"></a>
-      <a href="#/p/lime-glow" class="tag" data-t="Bestseller · 59 €"><img src="img/p016.jpg" alt="Kleid Lime Glow"></a>
-      <a href="#/p/golden-feather" class="tag" data-t="−50 %"><img src="img/p092.jpg" alt="Kleid Golden Feather"></a>
+      <a href="#/p/816002" class="tall tag" data-t="${esc(pn(P('816002')))} · ${priceTxt(P('816002'))}"><img src="img/k11.jpg" alt="${esc(pn(P('816002')))}"></a>
+      <a href="#/p/512133?c=1" class="tag" data-t="${priceTxt(P('512133'))}"><img src="img/k19.jpg" alt="${esc(pn(P('512133')))}"></a>
+      <a href="#/p/m-888022?c=1" class="tag" data-t="${priceTxt(P('m-888022'))}"><img src="img/k10.jpg" alt="${esc(pn(P('m-888022')))}"></a>
     </div>
   </section>
   <div class="usp">${t().usp.map((u, i) => `<div>${[I.truck, I.shop, I.ret, I.lock][i]}<p style="margin:0"><b>${u[0]}</b><span>${u[1]}</span></p></div>`).join('')}</div>
@@ -169,14 +175,14 @@ function vHome() {
         <div class="code">TIKTOK20 <button data-copy="TIKTOK20">${t().copy}</button></div>
         <div><a class="btn pink" href="#/shop?sale=1">${t().saleH} →</a></div>
       </div>
-      <div class="promo-img"><img src="img/p045.jpg" alt=""><img src="img/p106.jpg" alt=""><img src="img/p105.jpg" alt=""></div>
+      <div class="promo-img"><img src="img/k18.jpg" alt=""><img src="img/k21.jpg" alt=""><img src="img/k20.jpg" alt=""></div>
     </div>
   </section>
 
-  <section class="sec wrap">
+  ${sale.length ? `<section class="sec wrap">
     <div class="sec-h"><div><h2>${t().saleH}</h2><p>${t().saleP}</p></div><a class="link" href="#/shop?sale=1">${t().all}</a></div>
     <div class="grid">${sale.map(card).join('')}</div>
-  </section>
+  </section>` : ''}
 
   <section class="wrap" style="text-align:center">
     <h2 style="font-size:32px;margin-bottom:18px">${t().occ}</h2>
@@ -206,12 +212,12 @@ function storesGrid() {
     <div style="display:flex;gap:14px;margin-top:10px"><a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent('My Design ' + s.street + ' ' + s.zip)}">${t().route}</a></div></div></div>`).join('')}</div>`;
 }
 
-let F = { cat: [], size: null, max: 150, sale: false, sort: 'pop', q: '' };
+let F = { cat: [], size: null, max: 200, sale: false, sort: 'pop', q: '' };
 function vShop(params) {
   F.cat = params.get('cat') ? [params.get('cat')] : [];
   F.sale = params.get('sale') === '1';
   F.q = params.get('q') || '';
-  F.size = null; F.max = 150;
+  F.size = null; F.max = 200;
   const title = F.sale ? t().saleH : F.cat.length === 1 ? catName(F.cat[0]) : F.q ? `„${esc(F.q)}“` : t().allProducts;
   return `<div class="wrap">
     <div class="crumbs"><a href="#/">Home</a> / <a href="#/shop">${t().shop}</a>${F.cat.length === 1 ? ' / ' + catName(F.cat[0]) : ''}</div>
@@ -223,7 +229,7 @@ function vShop(params) {
         <h4>${t().size}</h4>
         <div class="sizes">${[34, 36, 38, 40, 42, 44].map(s => `<button class="sz" data-fsize="${s}">${s}</button>`).join('')}</div>
         <h4>${t().maxPrice}: <span id="maxv">${eur(F.max)}</span></h4>
-        <input type="range" class="range" min="5" max="150" step="5" value="${F.max}" id="fMax">
+        <input type="range" class="range" min="10" max="200" step="10" value="${F.max}" id="fMax">
         <h4>Sale</h4>
         <label><input type="checkbox" id="fSale" ${F.sale ? 'checked' : ''}> ${t().onlySale}</label>
         <button class="btn block fclose" style="margin-top:24px" id="fClose">${t().apply}</button>
@@ -245,7 +251,7 @@ function renderGrid() {
     (!F.cat.length || F.cat.includes(p.cat)) &&
     (!F.size || p.sizes.includes(F.size)) &&
     p.price <= F.max && (!F.sale || p.old) &&
-    (!F.q || (pn(p) + ' ' + p[lang].d + ' ' + catName(p.cat)).toLowerCase().includes(F.q.toLowerCase())));
+    (!F.q || (pn(p) + ' ' + p[lang].d + ' ' + catName(p.cat) + ' ' + (p.art || '')).toLowerCase().includes(F.q.toLowerCase())));
   if (F.sort === 'asc') list.sort((a, b) => a.price - b.price);
   if (F.sort === 'desc') list.sort((a, b) => b.price - a.price);
   if (F.sort === 'off') list.sort((a, b) => offPct(b) - offPct(a));
@@ -267,31 +273,32 @@ function bindShop() {
 }
 
 let sel = { size: null, color: 0, qty: 1 };
-function vProduct(id) {
+function vProduct(id, c0 = 0) {
   const p = P(id);
   if (!p) return `<div class="empty">404</div>`;
-  sel = { size: p.sizes.length === 1 ? p.sizes[0] : null, color: 0, qty: 1 };
+  sel = { size: p.sizes.length === 1 ? p.sizes[0] : null, color: Math.min(c0, p.colors.length - 1), qty: 1 };
   const rel = D.products.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 4);
   const imgs = [p.img, ...rel.slice(0, 0).map(r => r.img)]; // single real photo per model
   return `<div class="wrap">
     <div class="crumbs"><a href="#/">Home</a> / <a href="#/shop">${t().shop}</a> / <a href="#/shop?cat=${p.cat}">${catName(p.cat)}</a> / ${esc(pn(p))}</div>
     <div class="pdp">
       <div class="gal">
-        <div class="mainimg" id="zoom"><img src="img/${p.img}.jpg" alt="${esc(pn(p))}">${p.badge ? `<span class="badge ${p.badge}">${t().badge[p.badge]}</span>` : ''}</div>
+        <div class="mainimg" id="zoom"><img src="img/${vImg(p, sel.color)}.jpg" alt="${esc(pn(p))}">${p.badge ? `<span class="badge ${p.badge}">${t().badge[p.badge]}</span>` : ''}</div>
       </div>
       <div class="pinfo">
-        <span class="kicker">${catName(p.cat)}</span>
+        <span class="kicker">${catName(p.cat)} · ${artTxt(p)}</span>
         <h1>${esc(pn(p))}</h1>
-        <div class="price"><span class="now ${p.old ? 'red' : ''}">${eur(p.price)}</span>${p.old ? `<s>${eur(p.old)}</s><span class="off">−${offPct(p)} %</span>` : ''}</div>
+        <div class="price"><span class="now ${p.old ? 'red' : ''}">${priceTxt(p)}</span>${p.old ? `<s>${eur(p.old)}</s><span class="off">−${offPct(p)} %</span>` : ''}</div>
         <div class="tax">${t().taxIncl}</div>
         <p style="color:var(--ink2);margin:0">${esc(p[lang].d)}</p>
-        <div class="opt"><div class="opt-h">${t().color}</div>
-          <div class="colors">${p.colors.map((c, i) => `<button style="background:${c}" data-col="${i}" class="${i === 0 ? 'on' : ''}" aria-label="Farbe ${i + 1}"></button>`).join('')}</div></div>
+        <div class="opt"><div class="opt-h"><span>${t().color}: <b id="colName">${esc(cName(p, sel.color))}</b></span></div>
+          <div class="colors">${p.colors.map((c, i) => `<button style="background:${c}" data-col="${i}" class="${i === sel.color ? 'on' : ''}" aria-label="${esc(cName(p, i))}" title="${esc(cName(p, i))}"></button>`).join('')}</div>
+          ${p.imgs && p.imgs.length > 1 ? `<div style="display:flex;gap:8px;margin-top:10px">${p.imgs.map((im, i) => `<img src="img/${im}.jpg" alt="${esc(cName(p, i))}" data-col="${i}" style="width:54px;height:72px;object-fit:cover;border-radius:6px;cursor:pointer;border:2px solid ${i === sel.color ? 'var(--ink)' : 'transparent'}">`).join('')}</div>` : ''}</div>
         <div class="opt"><div class="opt-h"><span>${t().size}</span><a class="link" href="#/info/groessen">${t().sizeGuide}</a></div>
           <div class="sizes">${p.sizes.map(s => `<button class="sz ${p.sizes.length === 1 ? 'on' : ''}" data-size="${s}">${s}</button>`).join('')}</div></div>
         <div class="opt"><div class="opt-h">${t().qty}</div><div class="qty"><button data-q="-1">−</button><span id="qv">1</span><button data-q="1">+</button></div></div>
         <div class="stock" style="${p.badge === 'soon' ? 'color:var(--gold)' : ''}">${p.badge === 'soon' ? t().preorder : t().inStock}</div>
-        <div class="buy"><button class="btn pink" id="addBtn">${t().add} · ${eur(p.price)}</button><button class="wl ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" style="position:static;width:52px;height:52px">${I.heart}</button></div>
+        <div class="buy"><button class="btn pink" id="addBtn" ${ask(p) ? 'disabled style="opacity:.5;cursor:not-allowed"' : ''}>${ask(p) ? (lang === 'de' ? 'Preis in der Filiale erfragen' : 'Ask for price in store') : t().add + ' · ' + eur(p.price)}</button><button class="wl ${wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" style="position:static;width:52px;height:52px">${I.heart}</button></div>
         <button class="btn ghost block" id="resBtn">${I.shop.replace('<svg', '<svg style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8"')} ${t().reserveStore}</button>
         <div class="perks">${t().perks.map((x, i) => `<div>${[I.truck, I.shop, I.ret][i]}<span>${x}</span></div>`).join('')}</div>
         <details open><summary>${t().desc}</summary><p>${esc(p[lang].d)}</p></details>
@@ -305,9 +312,10 @@ function vProduct(id) {
 function bindProduct(id) {
   const p = P(id); if (!p) return;
   $$('[data-size]').forEach(b => b.onclick = () => { sel.size = isNaN(+b.dataset.size) ? b.dataset.size : +b.dataset.size; $$('[data-size]').forEach(x => x.classList.toggle('on', x === b)); });
-  $$('[data-col]').forEach(b => b.onclick = () => { sel.color = +b.dataset.col; $$('[data-col]').forEach(x => x.classList.toggle('on', x === b)); });
+  $$('[data-col]').forEach(b => b.onclick = () => { sel.color = +b.dataset.col; $$('[data-col]').forEach(x => { const on = +x.dataset.col === sel.color; if (x.tagName === 'IMG') x.style.borderColor = on ? 'var(--ink)' : 'transparent'; else x.classList.toggle('on', on); }); $('#zoom img').src = `img/${vImg(p, sel.color)}.jpg`; $('#colName').textContent = cName(p, sel.color); });
   $$('[data-q]').forEach(b => b.onclick = () => { sel.qty = Math.max(1, Math.min(9, sel.qty + +b.dataset.q)); $('#qv').textContent = sel.qty; });
   $('#addBtn').onclick = () => {
+    if (ask(p)) return;
     if (!sel.size) { toast(t().chooseSize); $('.sizes').animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 300 }); return; }
     addToCart(p.id, sel.size, sel.color, sel.qty);
   };
@@ -337,7 +345,7 @@ function renderDrawer() {
   d.innerHTML = `<div class="dr-h"><h3>${t().cart} (${cart.reduce((s, l) => s + l.qty, 0)})</h3><button class="icon-btn" data-close>${I.x}</button></div>
   <div class="dr-b">${cart.length ? `
     <div class="ship-bar">${left > 0 ? t().freeLeft(eur(left)) : t().freeOk}<div class="bar"><i style="width:${Math.min(100, tt.after / FREE_SHIP * 100)}%"></i></div></div>
-    ${cart.map((l, i) => { const p = P(l.id); return `<div class="line"><a href="#/p/${p.id}"><img src="img/${p.img}.jpg" alt=""></a><div><h4>${esc(pn(p))}</h4><small>${t().size}: ${l.size} · <i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.colors[l.color]};border:1px solid #ccc;vertical-align:-1px"></i></small>
+    ${cart.map((l, i) => { const p = P(l.id); return `<div class="line"><a href="#/p/${p.id}"><img src="img/${vImg(p, l.color)}.jpg" alt=""></a><div><h4>${esc(pn(p))}</h4><small>${t().size}: ${l.size} · ${esc(cName(p, l.color))} <i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.colors[l.color]};border:1px solid #ccc;vertical-align:-1px"></i></small>
       <div style="display:flex;align-items:center;gap:12px;margin-top:8px"><div class="qty"><button data-lq="${i}" data-d="-1">−</button><span>${l.qty}</span><button data-lq="${i}" data-d="1">+</button></div><button class="rm" data-rm="${i}">${t().remove}</button></div></div><b>${eur(p.price * l.qty)}</b></div>`; }).join('')}`
     : `<div class="empty"><p>${t().empty}</p><a class="btn" href="#/shop" data-close>${t().toShop}</a></div>`}</div>
   ${cart.length ? `<div class="dr-f">
@@ -390,7 +398,7 @@ function vCheckout() {
   return `<div class="wrap"><div class="crumbs"><a href="#/">Home</a> / ${t().coH}</div>
     <div class="co"><div><h1 style="font-size:36px">${t().coH}</h1><div class="steps">${steps}</div>${body}</div>
     <aside class="co-sum"><h3 style="font-size:22px">${t().yourOrder}</h3>
-      ${cart.map(l => { const p = P(l.id); return `<div class="mini"><img src="img/${p.img}.jpg" alt=""><div>${esc(pn(p))}<br><small style="color:var(--mute)">${t().size} ${l.size} · ×${l.qty}</small></div><b>${eur(p.price * l.qty)}</b></div>`; }).join('')}
+      ${cart.map(l => { const p = P(l.id); return `<div class="mini"><img src="img/${vImg(p, l.color)}.jpg" alt=""><div>${esc(pn(p))}<br><small style="color:var(--mute)">${t().size} ${l.size} · ×${l.qty}</small></div><b>${eur(p.price * l.qty)}</b></div>`; }).join('')}
       <div class="codebox"><input id="codeIn2" placeholder="${t().codePh}" value="${code}"><button id="codeBtn2">${t().redeem}</button></div>
       <div class="sum-row"><span>${t().subtotal}</span><span>${eur(tt.sub)}</span></div>
       ${tt.disc ? `<div class="sum-row disc"><span>${t().discount} (${code})</span><span>−${eur(tt.disc)}</span></div>` : ''}
@@ -443,7 +451,7 @@ const vInfo = k => { const i = (INFO[k] || INFO.faq)[lang]; return `<div class="
 function reserveModal(p) {
   const m = $('#modal');
   m.innerHTML = `<div class="modal-c"><button class="icon-btn modal-x" data-mx>${I.x}</button><h3>${t().reserveH}</h3>
-    <div class="mini" style="margin-bottom:14px"><img src="img/${p.img}.jpg" alt=""><div><b>${esc(pn(p))}</b><br>${eur(p.price)}</div></div>
+    <div class="mini" style="margin-bottom:14px"><img src="img/${vImg(p, sel.color)}.jpg" alt=""><div><b>${esc(pn(p))}</b><br><small>${artTxt(p)} · ${esc(cName(p, sel.color))}</small><br>${priceTxt(p)}</div></div>
     <p style="color:var(--ink2);font-size:14px">${t().reserveP}</p>
     <form id="resForm" style="display:grid;gap:12px">
       ${D.stores.map((s, i) => `<label class="radio" style="margin:0"><input type="radio" name="st" value="${s.id}" ${i === 1 ? 'checked' : ''}><div><b>${s.city}</b><small>${s.street} · ${s.hours}</small></div></label>`).join('')}
@@ -464,16 +472,16 @@ function quickView(id) {
   m.innerHTML = `<div class="modal-c" style="max-width:760px"><button class="icon-btn modal-x" data-mx>${I.x}</button>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px" class="qv">
       <img src="img/${p.img}.jpg" alt="" style="border-radius:12px;aspect-ratio:3/4;object-fit:cover">
-      <div><span class="kicker">${catName(p.cat)}</span><h3 style="margin:6px 0 10px">${esc(pn(p))}</h3>
-        <div class="price" style="font-size:22px"><span class="now ${p.old ? 'red' : ''}">${eur(p.price)}</span>${p.old ? `<s>${eur(p.old)}</s>` : ''}</div>
+      <div><span class="kicker">${catName(p.cat)} · ${artTxt(p)}</span><h3 style="margin:6px 0 10px">${esc(pn(p))}</h3>
+        <div class="price" style="font-size:22px"><span class="now ${p.old ? 'red' : ''}">${priceTxt(p)}</span>${p.old ? `<s>${eur(p.old)}</s>` : ''}</div>
         <p style="color:var(--ink2);font-size:14px">${esc(p[lang].d)}</p>
         <div class="sizes" style="margin:14px 0">${p.sizes.map(s => `<button class="sz ${p.sizes.length === 1 ? 'on' : ''}" data-qs="${s}">${s}</button>`).join('')}</div>
-        <button class="btn pink block" id="qAdd">${t().add}</button>
+        ${ask(p) ? `<a class="btn pink block" href="#/p/${p.id}" data-mx3>${lang === 'de' ? 'In Filiale reservieren' : 'Reserve in store'}</a>` : `<button class="btn pink block" id="qAdd">${t().add}</button>`}
         <p style="text-align:center;margin:12px 0 0"><a class="link" href="#/p/${p.id}" data-mx2>Details →</a></p></div></div></div>`;
   m.classList.add('on');
   let s = p.sizes.length === 1 ? p.sizes[0] : null;
   $$('[data-qs]', m).forEach(b => b.onclick = () => { s = isNaN(+b.dataset.qs) ? b.dataset.qs : +b.dataset.qs; $$('[data-qs]', m).forEach(x => x.classList.toggle('on', x === b)); });
-  $('#qAdd').onclick = () => { if (!s) return toast(t().chooseSize); m.classList.remove('on'); addToCart(p.id, s, 0, 1); };
+  if (ask(p)) { $('[data-mx3]', m).onclick = () => m.classList.remove('on'); } else $('#qAdd').onclick = () => { if (!s) return toast(t().chooseSize); m.classList.remove('on'); addToCart(p.id, s, 0, 1); };
   $('[data-mx]', m).onclick = () => m.classList.remove('on');
   $('[data-mx2]', m).onclick = () => m.classList.remove('on');
   m.onclick = e => { if (e.target === m) m.classList.remove('on'); };
@@ -485,8 +493,8 @@ function closeAll() { ['#drawer', '#mnav', '#scrim', '#search'].forEach(s => $(s
 function doSearch(q) {
   const r = $('#searchRes'); q = q.trim().toLowerCase();
   if (!q) { r.innerHTML = ''; return; }
-  const list = D.products.filter(p => (pn(p) + ' ' + p[lang].d + ' ' + catName(p.cat)).toLowerCase().includes(q)).slice(0, 8);
-  r.innerHTML = list.length ? list.map(p => `<a href="#/p/${p.id}" data-close><img src="img/${p.img}.jpg" alt="" style="border-radius:10px;aspect-ratio:3/4;object-fit:cover"><div style="font-size:13px;font-weight:600;margin-top:6px">${esc(pn(p))}</div><div style="font-size:13px">${eur(p.price)}</div></a>`).join('') + `<a class="link" href="#/shop?q=${encodeURIComponent(q)}" data-close style="grid-column:1/-1">${t().all} →</a>` : `<p style="grid-column:1/-1;color:var(--mute)">${t().none}</p>`;
+  const list = D.products.filter(p => (pn(p) + ' ' + p[lang].d + ' ' + catName(p.cat) + ' ' + (p.art || '')).toLowerCase().includes(q)).slice(0, 8);
+  r.innerHTML = list.length ? list.map(p => `<a href="#/p/${p.id}" data-close><img src="img/${p.img}.jpg" alt="" style="border-radius:10px;aspect-ratio:3/4;object-fit:cover"><div style="font-size:13px;font-weight:600;margin-top:6px">${esc(pn(p))}</div><div style="font-size:13px">${priceTxt(p)}</div></a>`).join('') + `<a class="link" href="#/shop?q=${encodeURIComponent(q)}" data-close style="grid-column:1/-1">${t().all} →</a>` : `<p style="grid-column:1/-1;color:var(--mute)">${t().none}</p>`;
   $$('[data-close]', r).forEach(a => a.addEventListener('click', closeAll));
 }
 
@@ -495,7 +503,7 @@ function renderChrome() {
   document.documentElement.lang = lang;
   { const m = t().top.join(' &nbsp;&nbsp;✦&nbsp;&nbsp; ') + ' &nbsp;&nbsp;✦&nbsp;&nbsp; '; $('#topbar').innerHTML = `<span>${m}${m}</span>`; }
   const n = t().nav;
-  const links = [['#/shop?sale=0&new=1', n.new, ''], ['#/shop?cat=abend', n.abend, 'abend'], ['#/shop?cat=cocktail', n.cocktail, 'cocktail'], ['#/shop?cat=pailletten', n.pailletten, 'pailletten'], ['#/shop?cat=bandage', n.bandage, 'bandage'], ['#/shop?cat=modest', n.modest, 'modest'], ['#/shop?sale=1', n.sale, 'sale'], ['#/filialen', n.stores, 'stores']];
+  const links = [['#/shop?sale=0&new=1', n.new, ''], ['#/shop?cat=abend', n.abend, 'abend'], ['#/shop?cat=cocktail', n.cocktail, 'cocktail'], ['#/shop?cat=pailletten', n.pailletten, 'pailletten'], ['#/shop?cat=tops', n.tops, 'tops'], ['#/shop?sale=1', n.sale, 'sale'], ['#/filialen', n.stores, 'stores']];
   links[0][0] = '#/shop';
   $('#mainnav').innerHTML = links.map(l => `<a href="${l[0]}" class="${l[2] === 'sale' ? 'sale' : ''}" data-k="${l[2]}">${l[1]}</a>`).join('');
   $('#mnav').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><img src="logo.svg" alt="My Design" style="height:30px"><button class="icon-btn" data-close>${I.x}</button></div>` + links.map(l => `<a href="${l[0]}" data-close>${l[1]}</a>`).join('') + `<a href="#/merkliste" data-close>${t().wishH}</a><div class="lang" style="margin:16px 0 0;width:max-content"><button data-l="de" class="${lang === 'de' ? 'on' : ''}">DE</button><button data-l="en" class="${lang === 'en' ? 'on' : ''}">EN</button></div>`;
@@ -526,7 +534,7 @@ function route() {
   let bind = null;
   if (!parts.length) app.innerHTML = vHome(), bind = bindHome;
   else if (parts[0] === 'shop') app.innerHTML = vShop(params), bind = bindShop;
-  else if (parts[0] === 'p') app.innerHTML = vProduct(parts[1]), bind = () => bindProduct(parts[1]);
+  else if (parts[0] === 'p') app.innerHTML = vProduct(parts[1], +params.get('c') || 0), bind = () => bindProduct(parts[1]);
   else if (parts[0] === 'kasse') app.innerHTML = vCheckout(), bind = bindCheckout;
   else if (parts[0] === 'danke') app.innerHTML = vThanks(parts[1] || '');
   else if (parts[0] === 'merkliste') app.innerHTML = vWish();
@@ -558,6 +566,7 @@ function animIn() {
 document.addEventListener('click', e => {
   const w = e.target.closest('[data-wish]');
   if (w) { e.preventDefault(); const id = w.dataset.wish; wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id]; store.set('wish', wish); $$(`[data-wish="${id}"]`).forEach(b => b.classList.toggle('on', wish.includes(id))); renderBadges(); toast(wish.includes(id) ? '♥ ' + t().wishH : '♡'); return; }
+  const sw = e.target.closest('[data-sw]'); if (sw) { const p = P(sw.dataset.sw), im = sw.closest('.card').querySelector('[data-cimg]'); im.src = `img/${vImg(p, +sw.dataset.i)}.jpg`; sw.closest('.card').querySelector('a.ph').href = `#/p/${p.id}?c=${sw.dataset.i}`; return; }
   const q = e.target.closest('[data-quick]'); if (q) { e.preventDefault(); quickView(q.dataset.quick); return; }
   const c = e.target.closest('[data-copy]'); if (c) { navigator.clipboard?.writeText(c.dataset.copy).catch(() => {}); applyCode(c.dataset.copy); toast('✓ ' + t().copied + ' · ' + t().codeOk); }
 });

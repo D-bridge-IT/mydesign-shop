@@ -158,7 +158,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
 
 /* product page */
 .pdp{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;padding:20px 0 60px}
-.gal{display:grid;grid-template-columns:76px 1fr;gap:12px;align-self:start;position:sticky;top:90px}
+.gal{display:grid;grid-template-columns:1fr;gap:12px;align-self:start;position:sticky;top:90px}
 .thumbs{display:flex;flex-direction:column;gap:10px}
 .thumbs button{border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:none;aspect-ratio:3/4}
 .thumbs button.on{border-color:var(--ink)}
